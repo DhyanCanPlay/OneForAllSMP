@@ -743,7 +743,7 @@ export default function DoomHome() {
         <div className="animate-marquee flex w-max gap-10 whitespace-nowrap font-display whitespace-nowrap text-sm font-black uppercase italic tracking-wide sm:text-lg">
           {Array.from({ length: 2 }).map((_, i) => (
             <span key={i} className="flex gap-10">
-              {['Doom is watching', 'Season live', 'No date. No warning.', 'Java + Bedrock', 'Kill Doom, take the Mace', 'play.oneforall.social'].map((t) => (
+              {['Doom is watching', 'Season live', 'No date. No warning.', 'Java + Bedrock', 'The cipher is real', 'play.oneforall.social'].map((t) => (
                 <span key={t} className="flex items-center gap-10">
                   {t} <Skull className="h-5 w-5" />
                 </span>
