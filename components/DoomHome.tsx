@@ -29,6 +29,8 @@ import { DOOM_MODEL, DOOM_SKIN } from './doomAssets'
 
 const SERVER_IP = 'play.oneforall.social'
 const DISCORD = 'https://discord.gg/DruJmbjwEg'
+const BEDROCK_ADD = 'minecraft://?addExternalServer=One%20For%20All%20SMP|play.oneforall.social:25665'
+const BEDROCK_CONNECT = 'minecraft://connect?serverUrl=play.oneforall.social&serverPort=25665'
 
 /* ---------------------------------- bits ---------------------------------- */
 
@@ -814,9 +816,17 @@ export default function DoomHome() {
               <Smartphone className="relative h-9 w-9 text-emerald-400" />
               <h3 className="font-display relative mt-6 text-2xl font-black uppercase italic">Bedrock</h3>
               <p className="relative mt-3 leading-relaxed text-zinc-400">
-                Same address, port <span className="font-mono font-bold text-white">25665</span>. Phone, console and Windows players all land in the same world.
+                One tap adds the server straight into Minecraft — same address, port <span className="font-mono font-bold text-white">25665</span>. Phone and Windows players land in the same world.
               </p>
-              <div className="relative mt-6"><CopyIp /></div>
+              <div className="relative mt-6 flex flex-col gap-3">
+                <a href={BEDROCK_ADD} className="inline-flex items-center justify-center gap-2 rounded-2xl bg-emerald-500 px-6 py-4 font-display text-base font-black uppercase italic tracking-wide text-black shadow-[0_12px_40px_rgba(16,185,129,0.4)] transition hover:bg-emerald-400 active:scale-[0.98]">
+                  <Smartphone className="h-5 w-5" /> Add to Minecraft
+                </a>
+                <a href={BEDROCK_CONNECT} className="inline-flex items-center justify-center gap-2 rounded-2xl border border-emerald-400/40 px-6 py-3 text-sm font-bold text-emerald-300 transition hover:bg-emerald-400/10 active:scale-[0.98]">
+                  Direct connect instead
+                </a>
+                <CopyIp />
+              </div>
             </Spotlight>
             <Spotlight delay={0.18} className="rounded-3xl border border-[#5865F2]/40 bg-[#5865F2]/10 p-7 sm:p-8">
               <Link2 className="relative h-9 w-9 text-[#8b96ff]" />
