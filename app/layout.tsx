@@ -1,10 +1,18 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter, JetBrains_Mono } from 'next/font/google'
+import { Archivo, Inter, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
 
 const inter = Inter({
   subsets: ['latin'],
   variable: '--font-inter',
+  display: 'swap',
+})
+
+const archivo = Archivo({
+  subsets: ['latin'],
+  weight: ['700', '800', '900'],
+  style: ['normal', 'italic'],
+  variable: '--font-archivo',
   display: 'swap',
 })
 
@@ -15,24 +23,24 @@ const jetbrainsMono = JetBrains_Mono({
 })
 
 export const viewport: Viewport = {
-  themeColor: '#0f1117',
+  themeColor: '#04120b',
 }
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://oneforall.social'),
-  title: 'One For All SMP | Public Minecraft Server',
+  title: 'One For All SMP | Season Live — Doom Is Watching',
   description:
-    'Join One For All SMP – a public Minecraft survival server with no chaos, strong community, and active players.',
-  keywords: ['Minecraft SMP', 'Public SMP', 'Survival Server', 'No Grief SMP'],
+    'The new One For All SMP season is live on Java + Bedrock. Public survival, whole-server events — and Doctor Doom is already watching.',
+  keywords: ['Minecraft SMP', 'Public SMP', 'Survival Server', 'Doctor Doom', 'Lifesteal'],
   icons: {
-    icon: 'https://www.oneforall.social/images/logo.png',
-    shortcut: 'https://www.oneforall.social/images/logo.png',
-    apple: 'https://www.oneforall.social/images/logo.png',
+    icon: '/images/logo.png',
+    shortcut: '/images/logo.png',
+    apple: '/images/logo.png',
   },
   openGraph: {
-    title: 'One For All SMP | Public Minecraft Server',
+    title: 'One For All SMP | Season Live — Doom Is Watching',
     description:
-      'Join One For All SMP – a public Minecraft survival server with no chaos, strong community, and active players.',
+      'Public survival on Java + Bedrock. Doctor Doom is watching — no date, no warning.',
     url: 'https://oneforall.social',
     siteName: 'One For All SMP',
     images: [
@@ -47,15 +55,15 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'One For All SMP | Public Minecraft Server',
-    description: 'A public Minecraft survival server with no chaos, strong community, and active players.',
+    title: 'One For All SMP | Season Live — Doom Is Watching',
+    description: 'Season live on Java + Bedrock. Doctor Doom is watching.',
     images: ['/images/hero-bg.jpg'],
   },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" className={`${inter.variable} ${archivo.variable} ${jetbrainsMono.variable}`}>
       <body className="font-sans antialiased">{children}</body>
     </html>
   )
