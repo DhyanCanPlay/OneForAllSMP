@@ -405,6 +405,135 @@ const fadeUp = {
   transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] as const },
 }
 
+
+/* ------------------------------ Doom Cipher ------------------------------ */
+
+const RUNES: Record<string, { label: string; paths: string[]; circle?: boolean }> = {
+  A: { label: 'A / soft O', paths: ['M12 15 L21 8 L21 31 L29 24'] },
+  C: { label: 'C (soft)', paths: ['M20 7 L33 20 L20 33 L7 20 Z'] },
+  K: { label: 'C hard · K · Q', paths: ['M11 9 L29 31', 'M29 9 L11 31', 'M15 7 L19 11', 'M25 29 L21 33'] },
+  D: { label: 'D', paths: ['M10 8 V32', 'M30 8 V32', 'M10 8 L30 32', 'M30 8 L10 32'] },
+  E: { label: 'E', paths: ['M14 32 V8 L27 16'] },
+  I: { label: 'I / EE', paths: ['M15 8 V32', 'M15 17 L27 25'] },
+  F: { label: 'F', paths: ['M13 13 L27 27', 'M27 13 L13 27'], circle: true },
+  V: { label: 'V / FF', paths: ['M10 32 V8 L20 19 L30 8 V32', 'M14 21 L20 27 L26 21'] },
+  G: { label: 'G', paths: ['M28 10 L13 17 L16 24 L29 18', 'M16 24 L27 31'] },
+  H: { label: 'H', paths: ['M13 7 L27 19', 'M27 7 L13 19', 'M13 21 L27 33', 'M27 21 L13 33'] },
+  J: { label: 'J', paths: ['M11 8 L20 18 L29 8', 'M20 18 V32'] },
+  L: { label: 'L', paths: ['M8 32 L20 8 L32 32', 'M14 32 L21 17', 'M20 32 L24 22'] },
+  M: { label: 'M', paths: ['M28 7 V33', 'M28 7 L12 15 L28 20', 'M28 20 L12 25 L28 33'] },
+  N: { label: 'N', paths: ['M11 8 V32', 'M29 8 V32', 'M11 14 L20 21 L29 14', 'M11 27 L20 20 L29 27'] },
+  O: { label: 'O / OU', paths: ['M24 7 L13 15 L17 24 L13 30 L24 33 L29 20 Z'] },
+  P: { label: 'P', paths: ['M29 8 L13 14 L26 19 L13 25 L29 32', 'M29 8 V32'] },
+  R: { label: 'R', paths: ['M26 8 V32', 'M26 14 L14 20 L12 27', 'M14 20 L26 24'] },
+  S: { label: 'S', paths: ['M12 8 V32', 'M28 8 V32', 'M12 27 L28 13'] },
+  T: { label: 'T', paths: ['M11 16 L20 7 L29 16', 'M20 12 V21', 'M20 21 L27 27 L20 33 L13 27 Z'] },
+  U: { label: 'U', paths: ['M13 8 L28 20 L13 32'] },
+}
+const RUNE_ORDER = ['A','C','K','D','E','I','F','V','G','H','J','L','M','N','O','P','R','S','T','U']
+const MYSTERY = [
+  { label: 'Mystery rune 1', paths: ['M20 6 L29 15 L20 24 L11 15 Z', 'M14 24 L9 33', 'M26 24 L31 33', 'M20 24 V30'] },
+  { label: 'Mystery rune 2', paths: ['M28 7 L12 20 L28 33 Z'] },
+]
+
+function Rune({ paths, circle = false, className = 'h-10 w-10' }: { paths: string[]; circle?: boolean; className?: string }) {
+  return (
+    <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth={3.4} strokeLinecap="square" strokeLinejoin="miter" className={className} aria-hidden>
+      {circle && <circle cx="20" cy="20" r="12.5" />}
+      {paths.map((d) => (
+        <path key={d} d={d} />
+      ))}
+    </svg>
+  )
+}
+
+function DoomCipher() {
+  const [text, setText] = useState('DOOM IS HERE')
+  const chars = text.toUpperCase().slice(0, 42).split('')
+  return (
+    <section id="cipher" className="relative scroll-mt-20 overflow-hidden px-5 py-20 sm:px-8 lg:py-28">
+      <div className="absolute right-0 top-24 h-[420px] w-[620px] max-w-none rounded-full bg-emerald-500/10 blur-[140px]" aria-hidden />
+      <div className="relative mx-auto max-w-7xl">
+        <motion.p {...fadeUp} className="font-mono text-xs font-bold uppercase tracking-[0.35em] text-emerald-400">
+          Doomscript · Latverian runes
+        </motion.p>
+        <motion.h2 {...fadeUp} className="font-display mt-4 text-4xl font-black uppercase italic leading-[0.95] sm:text-7xl">
+          The Doom <span className="text-emerald-400">Cipher.</span>
+        </motion.h2>
+        <motion.p {...fadeUp} className="mt-6 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg">
+          Carved messages have started appearing near spawn. Type below — Doomscript writes it back.
+          Some letters have no rune. Yet.
+        </motion.p>
+
+        <motion.div {...fadeUp} className="mt-12 rounded-3xl border border-emerald-400/25 bg-black/50 p-5 backdrop-blur sm:p-8">
+          <label htmlFor="cipher-input" className="font-mono text-[11px] font-bold uppercase tracking-[0.3em] text-zinc-500">
+            Your message
+          </label>
+          <input
+            id="cipher-input"
+            value={text}
+            onChange={(e) => setText(e.target.value.replace(/[^a-zA-Z ]/g, ''))}
+            maxLength={42}
+            placeholder="TYPE SOMETHING"
+            className="font-display mt-3 w-full rounded-2xl border border-white/10 bg-white/[0.04] px-5 py-4 text-xl font-black uppercase italic tracking-wide text-white outline-none transition placeholder:text-zinc-600 focus:border-emerald-400/60 sm:text-2xl"
+          />
+          <div className="mt-6 flex min-h-[76px] flex-wrap items-center gap-x-2 gap-y-3 rounded-2xl border border-dashed border-emerald-400/30 bg-emerald-400/[0.04] px-4 py-4" aria-live="polite">
+            {chars.length === 0 && <span className="font-mono text-xs uppercase tracking-[0.3em] text-zinc-600">The stone is blank…</span>}
+            {chars.map((c, i) =>
+              c === ' ' ? (
+                <span key={i} className="w-5" />
+              ) : RUNES[c] ? (
+                <motion.span key={`${i}-${c}`} initial={{ opacity: 0, y: 8, rotate: -4 }} animate={{ opacity: 1, y: 0, rotate: 0 }} className="text-emerald-400 drop-shadow-[0_0_10px_rgba(52,255,150,0.45)]" title={c}>
+                  <Rune paths={RUNES[c].paths} circle={RUNES[c].circle} className="h-11 w-11 sm:h-12 sm:w-12" />
+                </motion.span>
+              ) : (
+                <span key={i} title={`No rune exists for ${c} yet`} className="grid h-11 w-11 place-items-center rounded-lg border border-amber-400/50 font-mono text-lg font-bold text-amber-300 sm:h-12 sm:w-12">
+                  ?
+                </span>
+              ),
+            )}
+          </div>
+          <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.25em] text-zinc-500">
+            No rune exists yet: <span className="font-bold text-amber-300">B · W · Y · Z</span>
+          </p>
+        </motion.div>
+
+        <div className="mt-5 grid grid-cols-4 gap-2.5 sm:grid-cols-5 sm:gap-3 lg:grid-cols-10">
+          {RUNE_ORDER.map((letter, i) => (
+            <motion.button
+              key={letter}
+              type="button"
+              onClick={() => setText((t) => (t + letter).slice(0, 42))}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-30px' }}
+              transition={{ delay: (i % 10) * 0.04, duration: 0.45 }}
+              className="group rounded-2xl border border-white/10 bg-white/[0.03] px-2 py-4 text-center transition hover:-translate-y-1 hover:border-emerald-400/50 hover:bg-emerald-400/10 active:scale-95"
+              aria-label={`Add rune for ${RUNES[letter].label}`}
+            >
+              <span className="mx-auto block w-fit text-emerald-400 transition group-hover:drop-shadow-[0_0_12px_rgba(52,255,150,0.8)]">
+                <Rune paths={RUNES[letter].paths} circle={RUNES[letter].circle} className="h-9 w-9 sm:h-10 sm:w-10" />
+              </span>
+              <span className="mt-2 block font-mono text-[9px] font-bold uppercase tracking-wider text-zinc-500 sm:text-[10px]">{RUNES[letter].label}</span>
+            </motion.button>
+          ))}
+          {MYSTERY.map((m) => (
+            <div key={m.label} className="rounded-2xl border border-amber-400/40 bg-amber-400/[0.05] px-2 py-4 text-center">
+              <span className="mx-auto block w-fit text-amber-400">
+                <Rune paths={m.paths} className="h-9 w-9 sm:h-10 sm:w-10" />
+              </span>
+              <span className="mt-2 block font-mono text-[9px] font-bold uppercase tracking-wider text-amber-200/80 sm:text-[10px]">{m.label}</span>
+            </div>
+          ))}
+        </div>
+        <p className="mt-4 text-center font-mono text-[11px] uppercase tracking-[0.25em] text-zinc-600">
+          Tap a rune to carve it · Two runes remain untranslated
+        </p>
+      </div>
+    </section>
+  )
+}
+
 /* ---------------------------------- page ---------------------------------- */
 
 export default function DoomHome() {
@@ -496,6 +625,7 @@ export default function DoomHome() {
           <nav className="hidden items-center gap-8 text-sm font-semibold text-zinc-300 md:flex">
             {[
               ['#doom', 'Doom'],
+              ['#cipher', 'Cipher'],
               ['#join', 'Join'],
             ].map(([href, label]) => (
               <a key={href} href={href} className="group relative py-2 transition hover:text-emerald-300">
@@ -661,6 +791,8 @@ export default function DoomHome() {
           </motion.blockquote>
         </div>
       </section>
+
+      <DoomCipher />
 
       {/* Join */}
       <section id="join" className="scroll-mt-20 px-5 pb-28 pt-4 sm:px-8 lg:pb-32">
